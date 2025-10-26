@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import JoinPage from './pages/JoinPage';
-import ContestPage from './pages/ContestPage';
+import JoinPage from './pages/JoinPage.jsx';
+import ContestPage from './pages/ContestPage.jsx';
 
 function App() {
   return (

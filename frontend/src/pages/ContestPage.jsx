@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { getContest, getLeaderboard } from '../services/api';
-import ProblemList from '../components/ProblemList';
-import ProblemView from '../components/ProblemView';
-import CodeEditor from '../components/CodeEditor';
-import Leaderboard from '../components/Leaderboard';
+import { getContest, getLeaderboard } from '../services/api.jsx';
+import ProblemList from '../components/ProblemList.jsx';
+import ProblemView from '../components/ProblemView.jsx';
+import CodeEditor from '../components/CodeEditor.jsx';
+import Leaderboard from '../components/Leaderboard.jsx';
 
 function ContestPage() {
   const { contestId } = useParams();

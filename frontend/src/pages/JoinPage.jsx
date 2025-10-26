@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { joinContest } from '../services/api';
+import { joinContest } from '../services/api.jsx';
 
 function JoinPage() {
   const [formData, setFormData] = useState({

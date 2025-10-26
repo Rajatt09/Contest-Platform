@@ -5,12 +5,14 @@ A full-stack coding contest platform with real-time judging, live leaderboards, 
 ## Tech Stack
 
 ### Backend
+
 - **Spring Boot 3.2.0** - Java framework
 - **MongoDB Atlas** - Database
 - **Docker Java Client** - For code execution
 - **Maven** - Build tool
 
 ### Frontend
+
 - **React 18** - UI framework
 - **React Router** - Navigation
 - **Monaco Editor** - Code editor
@@ -20,6 +22,7 @@ A full-stack coding contest platform with real-time judging, live leaderboards, 
 ## Features
 
 ### Backend Features
+
 - RESTful API endpoints for contests, submissions, and leaderboard
 - Asynchronous code judging with Docker containers
 - Support for Java, Python, C++, and C
@@ -28,6 +31,7 @@ A full-stack coding contest platform with real-time judging, live leaderboards, 
 - Live leaderboard calculation
 
 ### Frontend Features
+
 - Contest join page with user registration
 - Interactive problem browser
 - Monaco code editor with syntax highlighting
@@ -56,31 +60,37 @@ A full-stack coding contest platform with real-time judging, live leaderboards, 
 ### 2. Backend Setup
 
 1. Navigate to the backend directory:
+
 ```bash
 cd backend
 ```
 
 2. Update `src/main/resources/application.properties`:
+
 ```properties
 spring.data.mongodb.uri=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/coding_contest?retryWrites=true&w=majority
 ```
 
 3. Build the project:
+
 ```bash
 mvn clean install
 ```
 
 4. Build the judge Docker image:
+
 ```bash
 docker build -t judge-runtime:latest -f ../Dockerfile.judge ..
 ```
 
 5. Create the temporary directory for judge execution:
+
 ```bash
 mkdir -p /tmp/judge
 ```
 
 6. Run the backend:
+
 ```bash
 mvn spring-boot:run
 ```
@@ -90,21 +100,25 @@ The backend will start on `http://localhost:8080`
 ### 3. Frontend Setup
 
 1. Navigate to the frontend directory:
+
 ```bash
 cd frontend
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Install Tailwind CSS:
+
 ```bash
 npm install -D tailwindcss postcss autoprefixer
 ```
 
 4. Start the development server:
+
 ```bash
 npm start
 ```
@@ -116,11 +130,13 @@ The frontend will start on `http://localhost:3000`
 For a complete setup with Docker Compose:
 
 1. Create a `.env` file in the root directory:
+
 ```env
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/coding_contest?retryWrites=true&w=majority
 ```
 
 2. Build and start all services:
+
 ```bash
 docker-compose up --build
 ```
@@ -159,6 +175,7 @@ The sample contest "Summer Coding Challenge 2024" will be automatically created 
 #### Problem 1: Sum of Two Numbers
 
 **Java:**
+
 ```java
 import java.util.Scanner;
 
@@ -173,6 +190,7 @@ public class Solution {
 ```
 
 **Python:**
+
 ```python
 a, b = map(int, input().split())
 print(a + b)
@@ -181,6 +199,7 @@ print(a + b)
 #### Problem 2: Even or Odd
 
 **Java:**
+
 ```java
 import java.util.Scanner;
 
@@ -194,6 +213,7 @@ public class Solution {
 ```
 
 **Python:**
+
 ```python
 n = int(input())
 print("Even" if n % 2 == 0 else "Odd")
@@ -202,6 +222,7 @@ print("Even" if n % 2 == 0 else "Odd")
 #### Problem 3: Factorial
 
 **Java:**
+
 ```java
 import java.util.Scanner;
 
@@ -219,6 +240,7 @@ public class Solution {
 ```
 
 **Python:**
+
 ```python
 import math
 n = int(input())
@@ -287,16 +309,19 @@ print(math.factorial(n))
 If you encounter Docker connection issues:
 
 1. Ensure Docker daemon is running:
+
 ```bash
 docker ps
 ```
 
 2. Check Docker socket permissions:
+
 ```bash
 sudo chmod 666 /var/run/docker.sock
 ```
 
 3. Verify judge image exists:
+
 ```bash
 docker images | grep judge-runtime
 ```
@@ -313,11 +338,13 @@ docker images | grep judge-runtime
 If Maven build fails:
 
 1. Ensure Java 17+ is installed:
+
 ```bash
 java -version
 ```
 
 2. Clean Maven cache:
+
 ```bash
 mvn clean
 rm -rf ~/.m2/repository
@@ -326,11 +353,13 @@ rm -rf ~/.m2/repository
 If npm install fails:
 
 1. Clear npm cache:
+
 ```bash
 npm cache clean --force
 ```
 
 2. Delete node_modules and reinstall:
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
@@ -355,10 +384,6 @@ npm install
 - [ ] Implement real-time notifications with WebSockets
 - [ ] Add admin panel for contest management
 - [ ] Implement user profiles and statistics
-
-## License
-
-MIT License
 
 ## Contributing
 

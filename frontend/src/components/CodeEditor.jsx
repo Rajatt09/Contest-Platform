@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
-import { submitCode, getSubmission } from '../services/api';
+import { submitCode, getSubmission } from '../services/api.jsx';
 
 const languageTemplates = {
   java: `import java.util.Scanner;
